@@ -9,15 +9,17 @@ stop coming back every run. Three subcommands:
   record                      read [{"repo": "o/r", "reported": N}, ...] on
                               stdin, update state, count one finished run
 
-State lives in ../state/repos.json. Run with `python3 -I`.
+State lives in <home>/state/repos.json, where <home> is --home, else $OSS_SCOUT_HOME,
+else ~/.oss-scout. Run with `python3 -I`.
 """
 import argparse
 import json
+import os
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-STATE = Path(__file__).resolve().parent.parent / "state" / "repos.json"
+STATE = None  # set in main() once --home is known
 LANES = ["trending", "issues", "midsize"]
 # A repo that gave nothing usable rests longer than one that did.
 COOLDOWN_DAYS = {"yielded": 7, "empty": 21}
@@ -87,6 +89,7 @@ def cmd_record(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--home", help="data directory (default $OSS_SCOUT_HOME or ~/.oss-scout)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("lane").set_defaults(fn=cmd_lane)
     e = sub.add_parser("exclude")
@@ -97,6 +100,9 @@ def main():
     r.add_argument("--today", help="YYYY-MM-DD, for testing")
     r.set_defaults(fn=cmd_record)
     args = p.parse_args()
+    global STATE
+    home = Path(args.home or os.environ.get("OSS_SCOUT_HOME") or Path.home() / ".oss-scout")
+    STATE = home.expanduser() / "state" / "repos.json"
     args.fn(args)
 
 

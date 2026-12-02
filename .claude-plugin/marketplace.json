@@ -1,0 +1,15 @@
+{
+  "name": "oss-scout-skill",
+  "owner": {
+    "name": "kartik70",
+    "url": "https://github.com/kartik70"
+  },
+  "description": "oss-scout: find and rank open-source issues worth contributing to.",
+  "plugins": [
+    {
+      "name": "oss-scout",
+      "source": "./",
+      "description": "Scouts GitHub repos and ranks open issues by career signal, real impact and learning value. Read-only by default."
+    }
+  ]
+}

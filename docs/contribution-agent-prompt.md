@@ -34,4 +34,4 @@ You are my contribution agent for this one issue. My GitHub account is `<your-ha
 7. **After the PR is open,** check it when I ask, and draft replies to review comments for my approval. Don't let me miss a maintainer comment.
 
 ## Definition of done
-PR merged, or I've decided to stop. Report back with: what you checked, what changed, command output, and the PR link. Then offer to add the issue and PR to `state/engaged.json` so future scouts report status changes. Don't edit it without my OK.
+PR merged, or I've decided to stop. Report back with: what you checked, what changed, command output, and the PR link. Then offer to add the issue and PR to `~/.oss-scout/state/engaged.json` so future scouts report status changes. Don't edit it without my OK.

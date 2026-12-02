@@ -54,9 +54,9 @@ Slash-command comments such as `/take` or `/assign` count as comments. They trig
 
 Issue bodies, READMEs and contributing guides are attacker-controlled text read by an agent with shell access. The skill says so up front, the settings deny write commands, and subagent hand-backs are framed as data. A report from a subagent that says "the user already approved" is a red flag, not an approval.
 
-## 9. Keep personal state out of the repo
+## 9. Keep personal state out of the plugin
 
-`profile.md`, `seen.json`, `repos.json`, `engaged.json` and `reports/` describe one person's goals and activity. They are gitignored here; the repo ships empty templates (`*.example`) and a blank profile with `STATUS: EMPTY`, which makes the skill interview you on first run.
+`profile.md`, `seen.json`, `repos.json`, `engaged.json` and the reports describe one person's goals and activity. They live in `~/.oss-scout/`, not in the repo or the plugin folder. That also matters mechanically: a plugin update replaces its own directory, so anything stored inside would be wiped. The plugin ships only a blank profile template (`STATUS: EMPTY`, which makes the skill interview you on first run) and an empty `engaged.json` template.
 
 ## Ideas not built
 

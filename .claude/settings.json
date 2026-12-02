@@ -9,11 +9,11 @@
       "Bash(gh pr view:*)",
       "Bash(gh pr list:*)",
       "Bash(date:*)",
+      "Bash(echo:*)",
+      "Bash(python3 -I *repo_cooldown.py*)",
       "WebFetch(domain:github.com)",
-      "Write(reports/**)",
-      "Edit(reports/**)",
-      "Write(state/**)",
-      "Edit(state/**)"
+      "Write(~/.oss-scout/**)",
+      "Edit(~/.oss-scout/**)"
     ],
     "deny": [
       "Bash(gh api *-X *)",
