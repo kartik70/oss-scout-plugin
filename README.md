@@ -1,27 +1,27 @@
 # oss-scout
 
-A Claude Code plugin that finds open-source issues worth your time and ranks them. It scouts repos, mines their open issues, checks live that each one is still available, and scores what survives on **career signal**, **real impact** and **learning value**.
-
-It is **discovery only**. It never forks, opens PRs or edits issues. The one write it can make is a comment on an issue, and only after you approve that exact text. You write the code.
+**Nine "good first issues" reached the live check. Four weren't available.** oss-scout is a Claude Code plugin that finds open-source issues worth your time and checks, right before you see them, that each one is still up for grabs.
 
 ![An oss-scout run: 10 repos scouted, 9 issues vetted, 4 unavailable, ranked top 5](docs/demo.svg)
 
-*A real run, abridged. Four of nine shortlisted issues failed the live check: a maintainer said "won't fix", one was blocked upstream, one was claimed, one was already fixed on a non-default branch. That check is the point. A static `good first issue` search shows you all nine as available.*
+*A real run, abridged. The four that failed: a maintainer said "won't fix", one was blocked upstream, one was claimed, one was already fixed on a non-default branch. A static `good first issue` search shows you all nine as available.*
+
+Survivors are scored on **career signal**, **real impact** and **learning value** with a rubric you can edit. It is **discovery only**: it never forks, opens PRs or edits issues. The one write it can make is a comment, and only after you approve that exact text. You write the code.
 
 ## Install
 
 Requires [Claude Code](https://claude.com/claude-code), Python 3 and the [`gh` CLI](https://cli.github.com), authenticated (`gh auth status`). No other credentials.
 
 ```bash
-claude plugin install oss-scout --marketplace kartik70/oss-scout-skill
+claude plugin install oss-scout --marketplace kartik70/oss-scout-plugin
 ```
 
-Or inside a session: `/plugin install oss-scout --marketplace kartik70/oss-scout-skill`. (The one-step form needs a recent Claude Code; on older versions use `/plugin marketplace add kartik70/oss-scout-skill`, then `/plugin install oss-scout@oss-scout-skill`.)
+Or inside a session: `/plugin install oss-scout --marketplace kartik70/oss-scout-plugin`. (The one-step form needs a recent Claude Code; on older versions use `/plugin marketplace add kartik70/oss-scout-plugin`, then `/plugin install oss-scout@oss-scout-plugin`.)
 
 Try it without installing, from a clone:
 
 ```bash
-git clone https://github.com/kartik70/oss-scout-skill && cd oss-scout-skill
+git clone https://github.com/kartik70/oss-scout-plugin && cd oss-scout-plugin
 claude --plugin-dir .
 ```
 
@@ -105,6 +105,10 @@ agents/                           repo-scout, issue-miner, contribution-vetter
 .claude/settings.json             optional read-only permission rules (see above)
 docs/                             design notes, example report, contribution prompt, demo
 ```
+
+## Cost
+
+It is not free. A full run is one `repo-scout`, eight parallel `issue-miner`s and one `contribution-vetter`, all on Sonnet. Measured from the transcripts of two past runs (so an estimate, not a benchmark), the subagents used roughly 100k output tokens, 375k cache-write tokens and 2.7M cache-read tokens per run. The vetter is the expensive part: about a third of the output and over half of the cache reads. The orchestrator adds more on top. Multiply by your current Sonnet pricing, and check your own usage after the first run.
 
 ## Limitations
 

@@ -6,8 +6,8 @@
     "name": "kartik70",
     "url": "https://github.com/kartik70"
   },
-  "homepage": "https://github.com/kartik70/oss-scout-skill",
-  "repository": "https://github.com/kartik70/oss-scout-skill",
+  "homepage": "https://github.com/kartik70/oss-scout-plugin",
+  "repository": "https://github.com/kartik70/oss-scout-plugin",
   "license": "MIT",
   "keywords": ["open-source", "good-first-issue", "github", "contribution", "agents"]
 }
