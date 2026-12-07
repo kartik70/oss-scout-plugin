@@ -1,12 +1,12 @@
 # oss-scout
 
-**Nine "good first issues" reached the live check. Four weren't available.** oss-scout is a Claude Code plugin that finds open-source issues worth your time and checks, right before you see them, that each one is still up for grabs.
+**oss-scout is a Claude Code agent that finds open-source issues matched to your skills and what you want to learn, then checks that each one is still available.** On the first run it asks for your languages, growth areas, domains and weekly hours, and saves them as a profile. In one recorded run, nine "good first issues" reached the live check and four weren't available.
 
 ![An oss-scout run: 10 repos scouted, 9 issues vetted, 4 unavailable, ranked top 5](docs/demo.svg)
 
 *A real run, abridged. The four that failed: a maintainer said "won't fix", one was blocked upstream, one was claimed, one was already fixed on a non-default branch. A static `good first issue` search shows you all nine as available.*
 
-Survivors are scored on **career signal**, **real impact** and **learning value** with a rubric you can edit. It is **discovery only**: it never forks, opens PRs or edits issues. The one write it can make is a comment, and only after you approve that exact text. You write the code.
+Survivors are scored against your profile on **career signal**, **real impact** and **learning value** with a rubric you can edit. The profile is a file you can edit; it does not learn about you on its own. It is **discovery only**: it never forks, opens PRs or edits issues. The one write it can make is a comment, and only after you approve that exact text. You write the code.
 
 ## Install
 
