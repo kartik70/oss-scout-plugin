@@ -35,6 +35,8 @@ claude --plugin-dir .
 
 Plain language also works: "find me something to contribute to".
 
+Before the first interview, browse the [example profiles](docs/example-profiles/) for a systems developer, a frontend developer and a first-time contributor. Each shows how the answers affect scoring.
+
 Your profile, history and reports are saved in `~/.oss-scout/` (set `OSS_SCOUT_HOME` to move it). They are outside the plugin on purpose: a plugin update replaces its own folder.
 
 ```
