@@ -20,6 +20,12 @@ Issues labeled [`good first issue`](../../labels/good%20first%20issue) are scope
 - **Evidence over labels.** If a change makes the vetter or a miner assert something, it must quote the source. "Unknown" is a valid answer; guessing is not.
 - **Python:** standard library only, run with `python3 -I`.
 
+## Running tests
+
+```bash
+python3 -I -m unittest discover tests
+```
+
 ## Reporting a bad result
 
 If oss-scout recommended an issue that was already claimed, fixed, or held by a maintainer, that is the most useful bug report there is. Use the "Bad recommendation" issue template and include the issue URL and what the vetter should have caught.
